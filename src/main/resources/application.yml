@@ -1,0 +1,38 @@
+# Spring Boot
+spring:
+  main:
+    banner-mode: off
+  # Локальные секреты (не в Git): скопируйте application-local.example.yml → application-local.yml
+  config:
+    import: optional:classpath:application-local.yml
+
+# Логирование: компактный формат консоли
+logging.pattern.console: "%d{HH:mm:ss} [%level] %logger{36} - %msg%n"
+
+# Меньше шума от ClickHouse JDBC
+logging.level.com.clickhouse: ERROR
+logging.level.com.clickhouse.jdbc: ERROR
+logging.level.com.clickhouse.jdbc.parser: ERROR
+
+# Telegram Bot (токен только через env или application-local.yml)
+bot:
+  token: ${BOT_TOKEN:}
+  name: ${BOT_NAME:kulsinbai_media_bot}
+
+# App + ClickHouse
+app:
+  client-id: ${APP_CLIENT_ID:1}
+  timezone: ${APP_TIMEZONE:Asia/Yekaterinburg}
+  report-chat-id: ${REPORT_CHAT_ID:}
+  # Ежедневный отчёт за вчера: по умолчанию 08:00 в app.timezone (6 полей: сек мин час день месяц день_недели)
+  report:
+    daily-cron: ${APP_REPORT_DAILY_CRON:0 0 8 * * *}
+  pipelines:
+    9524230: Детейлинг
+    10636486: Мойка
+  clickhouse:
+    host: ${CLICKHOUSE_HOST:localhost}
+    port: ${CLICKHOUSE_PORT:8123}
+    database: ${CLICKHOUSE_DATABASE:default_db}
+    username: ${CLICKHOUSE_USER:default}
+    password: ${CLICKHOUSE_PASSWORD:}
